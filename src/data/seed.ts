@@ -111,8 +111,8 @@ export function generateSeed(now: Date = new Date()): DataSet {
     joinedAt: toISODate(addDays(today, -(400 + i * 37))),
   }))
   employees.push({
-    id: ADMIN_ID, firstName: 'Vesna', lastName: 'Administrić', role: 'admin', title: 'Rukovodilac prodaje',
-    region: 'Centrala – Beograd', email: 'vesna.administric@example.com', active: true, joinedAt: toISODate(addDays(today, -900)),
+    id: ADMIN_ID, firstName: 'Ivan', lastName: 'Bučalina', role: 'admin', title: 'Direktor prodaje',
+    region: 'Centrala – Beograd', email: 'ivan.bucalina@example.com', active: true, joinedAt: toISODate(addDays(today, -900)),
   })
   const salesIds = employees.filter((e) => e.role === 'employee').map((e) => e.id)
 
