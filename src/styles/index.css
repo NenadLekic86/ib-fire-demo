@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --color-navy-950: #0b1628;
+  --color-navy-900: #0f1f38;
+  --color-navy-800: #142c4c; /* Excel title band */
+  --color-navy-700: #1d3a60;
+  --color-navy-600: #235b8e; /* Excel section band */
+  --color-brand-50: #eef4fb;
+  --color-brand-100: #d9e6f5;
+  --color-brand-200: #b4cdeb;
+  --color-brand-500: #2f6aa8;
+  --color-brand-600: #235b8e;
+  --color-brand-700: #1c4a74;
+  --color-estimate: #fff3d8; /* Excel estimate field fill */
+  --radius-card: 0.5rem;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-slate-50 text-slate-900 antialiased; font-feature-settings: 'cv11', 'ss01'; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-500; }
+  input[type='date'], input[type='datetime-local'] { min-height: 2.5rem; }
+}
+
+@layer components {
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: white !important; }
+  .no-print { display: none !important; }
+  .print-break { break-inside: avoid; }
+}

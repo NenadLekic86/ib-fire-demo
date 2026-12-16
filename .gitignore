@@ -1,2 +1,27 @@
-
+# Original confidential client documents — never commit or publish
 /references/
+
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+node_modules/.tmp/
+
+# Test output
+playwright-report/
+test-results/
+coverage/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+.vercel
