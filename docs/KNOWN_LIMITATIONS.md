@@ -31,5 +31,17 @@
 - The main JS bundle is ~1.2 MB (≈370 kB gzip) because Recharts and all pages are bundled together; acceptable
   for a demo, would be code-split in production.
 
+## Device and browser coverage (pre-deployment QA)
+- Tested with browser emulation (Chromium: Microsoft Edge and Google Chrome with touch + mobile emulation) and a
+  headless Firefox rendering pass. **No physical Android or iOS device and no Safari/WebKit engine were tested** –
+  Playwright's WebKit/Firefox builds are blocked on the test machine by Windows Smart App Control.
+  Real-device checks (iPhone Safari, Android Chrome, iPad) are recommended before the client review.
+- The virtual keyboard was approximated by reducing the viewport height; real on-screen keyboards may behave
+  differently (especially iOS Safari with sticky elements).
+- The obligation tab row („Istekao rok / Danas / Predstojeće / Završene“) scrolls horizontally on narrow phones;
+  the last tab is reachable by swiping.
+- In PDF reports, very long unbroken strings (e.g. pasted URLs) are wrapped every 30 characters with invisible
+  break marks; copying such text from the PDF may include those marks.
+
 ## Pending client confirmation
 See *Provisional business decisions* (P1–P12) in `docs/SOURCE_FIELD_MAPPING.md`.

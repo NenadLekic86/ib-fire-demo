@@ -2,13 +2,29 @@ import { BRANDING } from '@/lib/branding'
 import { cn } from '@/lib/utils'
 
 /**
- * Logo slot. Shows the official logo when BRANDING.*LogoSrc is configured, otherwise a
- * neutral text placeholder. It is deliberately NOT a designed logo.
+ * Official logo slot. `tone="dark"` = the logo sits on a dark surface (sidebar): the image is shown
+ * on a white plate so the dark lettering stays readable. The image is never cropped or distorted
+ * (height-driven sizing, `w-auto`, `object-contain`). Falls back to a neutral text placeholder when
+ * no logo is configured.
  */
 export function Logo({ variant = 'horizontal', className, tone = 'dark' }: { variant?: 'horizontal' | 'compact'; className?: string; tone?: 'dark' | 'light' }) {
-  const src = variant === 'horizontal' ? BRANDING.horizontalLogoSrc : BRANDING.compactLogoSrc
-  if (src) return <img src={src} alt={BRANDING.companyName} className={cn(variant === 'horizontal' ? 'h-9 w-auto' : 'size-9', className)} />
   const onDark = tone === 'dark'
+  const src = variant === 'compact' ? (BRANDING.compactLogoSrc ?? BRANDING.horizontalLogoSrc) : BRANDING.horizontalLogoSrc
+  if (src) {
+    const usesHorizontal = src === BRANDING.horizontalLogoSrc
+    const img = (
+      <img
+        src={src}
+        alt={BRANDING.logoAlt}
+        width={usesHorizontal ? BRANDING.horizontalLogoSize.width : undefined}
+        height={usesHorizontal ? BRANDING.horizontalLogoSize.height : undefined}
+        draggable={false}
+        className={cn('block w-auto max-w-none object-contain', variant === 'horizontal' ? 'h-10' : 'h-7', !onDark && className)}
+      />
+    )
+    if (!onDark) return img
+    return <span className={cn('inline-flex items-center rounded-md bg-white px-3 py-1.5 shadow-sm ring-1 ring-black/5', className)}>{img}</span>
+  }
   if (variant === 'compact') {
     return (
       <span

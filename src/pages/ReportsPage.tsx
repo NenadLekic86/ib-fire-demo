@@ -163,13 +163,13 @@ export function ReportsPage() {
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-3 sm:col-span-2 lg:col-span-4">
-            <label className="inline-flex items-center gap-2 text-xs text-slate-600">
-              <input type="checkbox" checked={f.support} onChange={(e) => upd({ support: e.target.checked })} /> Samo sa zahtevom za internu podršku
+            <label className="inline-flex min-h-8 cursor-pointer items-center gap-2 text-xs text-slate-600">
+              <input type="checkbox" className="size-4" checked={f.support} onChange={(e) => upd({ support: e.target.checked })} /> Samo sa zahtevom za internu podršku
             </label>
             {[['Danas', 0], ['7 dana', 6], ['30 dana', 29]].map(([l, d]) => (
-              <button key={l} className="rounded border border-slate-200 px-2 py-0.5 text-xs text-slate-600 hover:bg-slate-100" onClick={() => upd({ from: toISODate(addDays(new Date(), -Number(d))), to: toISODate(new Date()) })}>{l}</button>
+              <button key={l} className="inline-flex min-h-7 items-center rounded border border-slate-200 px-2 text-xs text-slate-600 hover:bg-slate-100" onClick={() => upd({ from: toISODate(addDays(new Date(), -Number(d))), to: toISODate(new Date()) })}>{l}</button>
             ))}
-            <button className="text-xs font-medium text-brand-700 hover:underline" onClick={() => setF({ q: '', employeeId: '', type: '', result: '', potential: '', from: '', to: '', support: false })}>Poništi filtere</button>
+            <button className="inline-flex min-h-7 items-center text-xs font-medium text-brand-700 hover:underline" onClick={() => setF({ q: '', employeeId: '', type: '', result: '', potential: '', from: '', to: '', support: false })}>Poništi filtere</button>
           </div>
         </div>
         <DataTable

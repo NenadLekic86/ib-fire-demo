@@ -55,7 +55,7 @@ Testing Library, Playwright 1.66 (Edge channel), ESLint 10.
 ## 8. Created and modified files
 Modified: `.gitignore`, `README.md`. Created: `CLAUDE.md`, `docs/*` (6 files), configs (`package.json`,
 `package-lock.json`, `tsconfig*.json`, `vite.config.ts`, `eslint.config.js`, `playwright.config.ts`,
-`vercel.json`, `index.html`), `public/` (favicon, robots.txt, branding/README.md), `src/**` (≈40 files),
+`vercel.json`, `index.html`), `public/` (favicon, robots.txt; branding notes later moved to `docs/BRANDING.md`), `src/**` (≈40 files),
 `tests/unit/*` (5 files), `tests/e2e/workflows.spec.ts`. Original reference documents were not modified.
 
 ## 9–10. Automated tests executed and actual results

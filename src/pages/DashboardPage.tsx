@@ -149,7 +149,7 @@ export function DashboardFilters({ filters, setFilters, data, showOppStatus = tr
           </div>
           <div className="mt-1.5 flex flex-wrap gap-1">
             {Object.entries(PERIODS).map(([k, v]) => (
-              <button key={k} className="rounded border border-slate-200 px-1.5 py-0.5 text-[11px] text-slate-600 hover:bg-slate-100" onClick={() => preset(v)}>{v} dana</button>
+              <button key={k} className="inline-flex min-h-7 items-center rounded border border-slate-200 px-2 text-[11px] text-slate-600 hover:bg-slate-100" onClick={() => preset(v)}>{v} dana</button>
             ))}
           </div>
         </div>

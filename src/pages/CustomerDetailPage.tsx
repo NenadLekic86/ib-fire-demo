@@ -65,7 +65,7 @@ export function CustomerDetailPage() {
               ['Naziv firme', c.name],
               ['Tip kupca', c.type],
               ['Adresa', `${c.address}, ${c.city}`],
-              ['Komercijalista', employee ? <Link className="text-brand-700 hover:underline" to={isAdmin ? `/zaposleni/${employee.id}` : '/moj-nalog'}>{fullName(employee)}</Link> : '—'],
+              ['Komercijalista', employee ? <Link className="inline-flex min-h-7 items-center text-brand-700 hover:underline" to={isAdmin ? `/zaposleni/${employee.id}` : '/moj-nalog'}>{fullName(employee)}</Link> : '—'],
               ['Ukupan potencijal', <PotentialBadge value={c.potential} />],
               ['U bazi od', formatDate(c.createdAt)],
               ...(c.decisionNote ? [['Napomena administratora', c.decisionNote] as [string, string]] : []),
@@ -90,7 +90,7 @@ export function CustomerDetailPage() {
               <ol className="space-y-2">
                 {history.slice(-8).map((h) => (
                   <li key={h.id} className="flex items-center justify-between gap-2 text-sm">
-                    <Link to={`/izvestaji/${h.id}`} className="text-xs text-slate-500 hover:text-brand-700 tabular">{formatDate(h.at)} · {h.id}</Link>
+                    <Link to={`/izvestaji/${h.id}`} className="inline-flex min-h-7 items-center text-xs text-slate-500 hover:text-brand-700 tabular">{formatDate(h.at)} · {h.id}</Link>
                     <PotentialBadge value={h.potential} />
                   </li>
                 ))}
@@ -156,7 +156,7 @@ export function CustomerDetailPage() {
                 <li key={d.id} className="flex items-start gap-2"><Paperclip className="mt-0.5 size-4 text-slate-400" /><span className="min-w-0"><span className="block truncate">{d.fileName}</span><span className="text-xs text-slate-500">{d.type} · {d.reportId}</span></span></li>
               ))}
               {reports.slice(0, 3).map((r) => (
-                <li key={r.id} className="flex items-start gap-2"><FileText className="mt-0.5 size-4 text-slate-400" /><Link to={`/izvestaji/${r.id}`} className="text-brand-700 hover:underline">PDF izveštaja {r.id}</Link></li>
+                <li key={r.id} className="flex items-start gap-2"><FileText className="mt-0.5 size-4 text-slate-400" /><Link to={`/izvestaji/${r.id}`} className="inline-flex min-h-7 items-center text-brand-700 hover:underline">PDF izveštaja {r.id}</Link></li>
               ))}
               {!docs.length && !reports.length && <li className="text-slate-500">Nema dokumenata.</li>}
             </ul>

@@ -16,7 +16,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const { role, actor } = useSession()
   return (
     <div className="flex h-full flex-col bg-navy-900 text-slate-300">
-      <div className="flex h-16 items-center gap-3 border-b border-white/10 px-4">
+      <div className="flex h-[4.5rem] shrink-0 items-center gap-3 border-b border-white/10 px-4">
         <Logo variant="horizontal" />
       </div>
       <div className="px-4 pb-1 pt-4">
@@ -174,10 +174,11 @@ export function AppShell() {
               </Button>
             </div>
           </div>
-          <div className="border-t border-slate-100 px-3 py-2 sm:px-5 xl:hidden">
-            <RoleControls compact={false} />
-          </div>
         </header>
+        {/* Demo role switcher below xl: scrolls with the page so the sticky bar stays compact on phones. */}
+        <div className="border-b border-slate-200 bg-white px-3 py-2 sm:px-5 xl:hidden">
+          <RoleControls compact={false} />
+        </div>
         <div className="border-b border-amber-200 bg-amber-50/70 px-3 py-1.5 text-[11px] leading-snug text-amber-900 sm:px-5">
           <span className="font-semibold md:hidden">DEMO VERZIJA – demonstracioni podaci</span>
           <span className="md:hidden"> · </span>

@@ -151,8 +151,8 @@ export function CustomersPage() {
             </Select>
           </div>
           {!isAdmin && (
-            <label className="inline-flex items-center gap-2 text-xs text-slate-600 sm:col-span-2">
-              <input type="checkbox" checked={mineOnly} onChange={(e) => setMineOnly(e.target.checked)} /> Samo moji kupci
+            <label className="inline-flex min-h-8 cursor-pointer items-center gap-2 text-xs text-slate-600 sm:col-span-2">
+              <input type="checkbox" className="size-4" checked={mineOnly} onChange={(e) => setMineOnly(e.target.checked)} /> Samo moji kupci
             </label>
           )}
         </div>

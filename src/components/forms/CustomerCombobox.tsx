@@ -27,6 +27,7 @@ export function CustomerCombobox({ customers, value, onChange, onCreateNew, inva
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
   const listRef = useRef<HTMLUListElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
   const selected = customers.find((c) => c.id === value)
   const results = useMemo(() => searchCustomers(customers, query).slice(0, 50), [customers, query])
 
@@ -37,15 +38,25 @@ export function CustomerCombobox({ customers, value, onChange, onCreateNew, inva
   }
 
   return (
-    <Popover.Root open={open} onOpenChange={(o) => { setOpen(o); setActive(0) }}>
+    <Popover.Root
+      open={open}
+      onOpenChange={(o) => {
+        // Short screens (phone landscape, open keyboard): bring the field to the top first so the
+        // result list opens below it with room to show several customers.
+        if (o && window.innerHeight < 560) triggerRef.current?.scrollIntoView({ block: 'start' })
+        setOpen(o)
+        setActive(0)
+      }}
+    >
       <Popover.Trigger asChild>
         <button
+          ref={triggerRef}
           id={id}
           type="button"
           role="combobox"
           aria-expanded={open}
           aria-invalid={invalid}
-          className={cn('flex min-h-10 w-full items-center justify-between gap-2 rounded-md border bg-white px-3 py-2 text-left text-sm', invalid ? 'border-red-500' : 'border-slate-300', 'focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100')}
+          className={cn('flex min-h-10 w-full scroll-mt-20 items-center justify-between gap-2 rounded-md border bg-white px-3 py-2 text-left text-sm', invalid ? 'border-red-500' : 'border-slate-300', 'focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100')}
         >
           {selected ? (
             <span className="min-w-0">
@@ -59,8 +70,8 @@ export function CustomerCombobox({ customers, value, onChange, onCreateNew, inva
         </button>
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content align="start" sideOffset={4} className="z-50 w-[var(--radix-popover-trigger-width)] min-w-[280px] rounded-md border border-slate-200 bg-white shadow-lg">
-          <div className="flex items-center gap-2 border-b border-slate-100 px-3">
+        <Popover.Content align="start" sideOffset={4} collisionPadding={8} className="z-50 flex max-h-[var(--radix-popover-content-available-height)] w-[var(--radix-popover-trigger-width)] min-w-[min(280px,calc(100vw-16px))] flex-col rounded-md border border-slate-200 bg-white shadow-lg">
+          <div className="flex shrink-0 items-center gap-2 border-b border-slate-100 px-3">
             <Search className="size-4 text-slate-400" />
             <input
               autoFocus
@@ -76,7 +87,7 @@ export function CustomerCombobox({ customers, value, onChange, onCreateNew, inva
               className="h-10 w-full bg-transparent text-sm outline-none placeholder:text-slate-400"
             />
           </div>
-          <ul ref={listRef} role="listbox" aria-label="Kupci" className="max-h-72 overflow-y-auto py-1">
+          <ul ref={listRef} role="listbox" aria-label="Kupci" className="max-h-72 min-h-0 flex-1 overflow-y-auto overscroll-contain py-1">
             {results.length === 0 && <li className="px-3 py-4 text-center text-sm text-slate-500">Nema kupaca za „{query}“.</li>}
             {results.map((c, i) => (
               <li key={c.id} role="presentation">
@@ -101,7 +112,7 @@ export function CustomerCombobox({ customers, value, onChange, onCreateNew, inva
               </li>
             ))}
           </ul>
-          <div className="border-t border-slate-100 p-1">
+          <div className="shrink-0 border-t border-slate-100 p-1">
             <button type="button" onClick={() => { setOpen(false); onCreateNew() }} className="flex w-full items-center gap-2 rounded px-3 py-2 text-sm font-medium text-brand-700 hover:bg-brand-50">
               <Plus className="size-4" /> Novi kupac
             </button>

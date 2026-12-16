@@ -145,10 +145,10 @@ export function NewReportPage() {
       />
       {isAdmin && (
         <Card className="mb-4 flex flex-wrap items-center gap-3 border-amber-200 bg-amber-50/50 px-4 py-3">
-          <p className="min-w-0 flex-1 text-sm text-amber-900">Izveštaj podnosi komercijalista. U prikazu administratora izaberite u čije ime se demonstrira unos:</p>
-          <div className="flex items-center gap-2">
-            <Label htmlFor="adm-emp" className="mb-0">Komercijalista</Label>
-            <Select id="adm-emp" className="h-8 w-56 text-xs" value={employeeId} onChange={(e) => api.setSession({ employeeId: e.target.value })}>
+          <p className="min-w-0 flex-[1_1_16rem] text-sm text-amber-900">Izveštaj podnosi komercijalista. U prikazu administratora izaberite u čije ime se demonstrira unos:</p>
+          <div className="flex w-full items-center gap-2 sm:w-auto">
+            <Label htmlFor="adm-emp" className="mb-0 shrink-0">Komercijalista</Label>
+            <Select id="adm-emp" className="h-9 flex-1 text-xs sm:w-56 sm:flex-none" value={employeeId} onChange={(e) => api.setSession({ employeeId: e.target.value })}>
               {data.employees.filter((e) => e.role === 'employee' && e.active).map((e) => <option key={e.id} value={e.id}>{e.firstName} {e.lastName}</option>)}
             </Select>
           </div>

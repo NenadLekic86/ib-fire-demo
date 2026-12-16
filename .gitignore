@@ -12,6 +12,9 @@ playwright-report/
 test-results/
 coverage/
 
+# Local QA evidence (screenshots, PDFs, raw results) – never committed or deployed
+/qa/
+
 # Environment and secrets
 .env
 .env.*

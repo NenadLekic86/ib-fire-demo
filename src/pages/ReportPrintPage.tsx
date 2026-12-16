@@ -6,6 +6,7 @@ import { Button } from '@/components/ui'
 import { ReportView } from '@/components/ReportView'
 import { formatDateTime, fullName } from '@/lib/format'
 import { BRANDING } from '@/lib/branding'
+import { Logo } from '@/components/layout/Logo'
 
 /** Print-ready layout (browser "Štampaj" / "Sačuvaj kao PDF"). */
 export function ReportPrintPage() {
@@ -38,6 +39,9 @@ export function ReportPrintPage() {
         </div>
       </div>
       <article className="mx-auto max-w-[210mm] bg-white p-6 shadow-sm print:max-w-none print:p-0 print:shadow-none">
+        <div className="mb-3">
+          <Logo variant="horizontal" tone="light" className="h-11" />
+        </div>
         <header className="mb-4 flex items-center justify-between bg-navy-800 px-4 py-3 text-white print:[print-color-adjust:exact]">
           <h1 className="text-sm font-bold tracking-wide">{BRANDING.companyName} / IZVEŠTAJ O OBILASKU KUPCA</h1>
           <span className="text-[10px] font-semibold uppercase text-amber-200">DEMO – izmišljeni podaci</span>

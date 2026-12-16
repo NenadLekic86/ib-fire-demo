@@ -12,7 +12,7 @@ export function PageHeader({ title, description, actions, back }: { title: React
   return (
     <div className="mb-5">
       {back && (
-        <Link to={back.to} className="mb-2 inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-brand-700">
+        <Link to={back.to} className="mb-1 inline-flex min-h-7 items-center gap-1 text-xs font-medium text-slate-500 hover:text-brand-700">
           <ChevronLeft className="size-3.5" />
           {back.label}
         </Link>

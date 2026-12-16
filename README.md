@@ -31,6 +31,7 @@ npm run preview      # http://localhost:4173
 | `npm run lint` | ESLint |
 | `npm test` | Vitest unit/component tests (`tests/unit`) |
 | `npm run test:e2e` | Playwright workflows + responsive checks (`tests/e2e`, uses installed Microsoft Edge) |
+| `npm run test:qa` | Pre-deployment QA: 20 viewports × Edge/Chrome + mobile/tablet workflows (`tests/qa`); evidence in `qa/` (git-ignored) |
 
 ## Stack
 
@@ -47,7 +48,7 @@ src/
   components/        ui/, layout/, forms/, charts/, ReportView, FeedbackDialog, common
   pages/             one file per screen
 docs/                source mapping, scope, review guide, limitations, implementation report
-public/branding/     drop the official logo here (see README inside)
+public/branding/     official Firestop Internacional logo (see docs/BRANDING.md)
 references/          ORIGINAL CLIENT DOCUMENTS – git-ignored, never bundled or deployed
 ```
 
@@ -58,6 +59,8 @@ references/          ORIGINAL CLIENT DOCUMENTS – git-ignored, never bundled or
 - [docs/CLIENT_REVIEW_GUIDE.md](docs/CLIENT_REVIEW_GUIDE.md) – 5-minute walkthrough (Serbian)
 - [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md)
 - [docs/IMPLEMENTATION_REPORT.md](docs/IMPLEMENTATION_REPORT.md)
+- [docs/FINAL_QA_REPORT.md](docs/FINAL_QA_REPORT.md) – branding and pre-deployment quality gate
+- [docs/BRANDING.md](docs/BRANDING.md)
 
 ## Deployment
 

@@ -142,13 +142,15 @@ export function SettingsPage() {
           </CardBody>
         </Card>
         <Card>
-          <CardHeader title="Brending" description="Mesto za logo kompanije" />
+          <CardHeader title="Brending" description="Zvanični logo kompanije" />
           <CardBody>
             <div className="flex flex-wrap items-center gap-4 rounded-md bg-navy-900 p-4">
               <Logo variant="horizontal" />
-              <Logo variant="compact" />
             </div>
-            <p className="mt-3 text-xs text-slate-600">Prikazan je neutralni privremeni znak. Zvanični logo se dodaje u direktorijum <code className="rounded bg-slate-100 px-1">public/branding</code> i podešava u <code className="rounded bg-slate-100 px-1">src/lib/branding.ts</code> – raspored se ne menja.</p>
+            <div className="mt-3 flex flex-wrap items-center gap-4 rounded-md border border-slate-200 bg-white p-4">
+              <Logo variant="horizontal" tone="light" />
+            </div>
+            <p className="mt-3 text-xs text-slate-600">Zvanični logo se prikazuje u originalnim bojama i proporcijama. Na tamnoj pozadini koristi se bela podloga radi čitljivosti. Logo se nalazi u direktorijumu <code className="rounded bg-slate-100 px-1">public/branding</code>, a podešava se u <code className="rounded bg-slate-100 px-1">src/lib/branding.ts</code>.</p>
           </CardBody>
         </Card>
         <Card>
