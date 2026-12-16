@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import fs from 'node:fs'
 
-const SHOTS = 'test-results/screenshots'
+const SHOTS = process.env.E2E_SHOTS ?? 'test-results/screenshots'
 fs.mkdirSync(SHOTS, { recursive: true })
 
 async function fresh(page: Page) {

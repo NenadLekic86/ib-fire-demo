@@ -1,11 +1,12 @@
 import { test as base, expect, type Page } from '@playwright/test'
 import fs from 'node:fs'
 
-export const SHOTS = 'qa/screenshots'
+export const SHOTS = process.env.QA_SHOTS ?? 'qa/screenshots'
+const ORIGIN = new URL(process.env.BASE_URL ?? 'http://localhost:4173').origin
 
 export type Viewport = { w: number; h: number; kind: 'mobile-portrait' | 'mobile-landscape' | 'tablet-portrait' | 'tablet-landscape' | 'desktop' }
 
-export const VIEWPORTS: Viewport[] = [
+const ALL_VIEWPORTS: Viewport[] = [
   { w: 320, h: 568, kind: 'mobile-portrait' }, { w: 360, h: 800, kind: 'mobile-portrait' }, { w: 375, h: 812, kind: 'mobile-portrait' },
   { w: 390, h: 844, kind: 'mobile-portrait' }, { w: 393, h: 852, kind: 'mobile-portrait' }, { w: 414, h: 896, kind: 'mobile-portrait' },
   { w: 430, h: 932, kind: 'mobile-portrait' },
@@ -16,6 +17,11 @@ export const VIEWPORTS: Viewport[] = [
   { w: 1194, h: 834, kind: 'tablet-landscape' },
   { w: 1366, h: 768, kind: 'desktop' }, { w: 1440, h: 900, kind: 'desktop' }, { w: 1920, h: 1080, kind: 'desktop' },
 ]
+
+/** QA_VIEWPORTS="360x800,390x844" limits the matrix to a subset. */
+export const VIEWPORTS = process.env.QA_VIEWPORTS
+  ? ALL_VIEWPORTS.filter((v) => process.env.QA_VIEWPORTS!.split(',').includes(`${v.w}x${v.h}`))
+  : ALL_VIEWPORTS
 
 export const isTouch = (v: Viewport) => v.kind !== 'desktop'
 
@@ -31,7 +37,7 @@ export const test = base.extend<{ guard: void }>({
       page.on('console', (m) => { if (m.type() === 'error') problems.push(`console.error: ${m.text()}`) })
       page.on('request', (r) => {
         const url = r.url()
-        if (!/^(http:\/\/localhost:4173\/|data:|blob:|about:)/.test(url)) problems.push(`external request: ${url}`)
+        if (!(url.startsWith(`${ORIGIN}/`) || /^(data:|blob:|about:)/.test(url))) problems.push(`external request: ${url}`)
       })
       await use()
       expect(problems, 'no console errors, page errors or external requests').toEqual([])
